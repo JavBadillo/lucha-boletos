@@ -1,0 +1,108 @@
+:root {
+  --negro: #0b0a09;
+  --negro-secundario: #171411;
+  --blanco-calido: #f2ebdd;
+  --dorado: #c9a34a;
+  --rojo: #a51e26;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--negro);
+  color: var(--blanco-calido);
+  font-family: system-ui, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+.aplicacion {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.principal {
+  flex: 1;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Encabezado */
+.encabezado {
+  background: var(--negro-secundario);
+  border-bottom: 2px solid var(--dorado);
+  padding: 1rem 0;
+}
+
+.encabezado-contenido {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logotipo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.logotipo span {
+  color: var(--dorado);
+}
+
+.navegacion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.navegacion a {
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+}
+
+.navegacion a:hover {
+  color: var(--dorado);
+}
+
+/* Inicio */
+.inicio {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.inicio h1 {
+  color: var(--dorado);
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Pie de página */
+.pie {
+  background: var(--negro-secundario);
+  border-top: 1px solid var(--dorado);
+  padding: 1.25rem 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
