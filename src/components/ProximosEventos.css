@@ -1,0 +1,88 @@
+.eventos {
+  padding: 4rem 0 5rem;
+}
+
+.eventos-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.eventos-encabezado h2 {
+  white-space: nowrap;
+}
+
+.eventos-linea {
+  flex: 1;
+  height: 1px;
+  background: var(--linea-dorada);
+}
+
+.rejilla-eventos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 2rem 1.5rem;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  background: var(--negro-secundario);
+  border: 1px solid var(--linea);
+}
+
+.tarjeta:hover,
+.tarjeta:focus-within {
+  border-color: var(--linea-dorada);
+}
+
+.tarjeta-cartel {
+  display: block;
+  background: var(--negro);
+}
+
+.tarjeta-cartel img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.tarjeta-cuerpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem;
+}
+
+.tarjeta-cuerpo h3 {
+  font-size: 1.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.tarjeta-fecha {
+  color: var(--dorado);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.tarjeta-fecha::first-letter {
+  text-transform: uppercase;
+}
+
+.tarjeta-lugar {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.tarjeta-precio {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.tarjeta-cuerpo .boton {
+  margin-top: auto;
+}
