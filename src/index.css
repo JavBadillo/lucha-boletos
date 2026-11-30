@@ -83,6 +83,47 @@ ul {
   padding: 0 1.25rem;
 }
 
+/* Botón principal (dorado) */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 48px;
+  padding: 0.9rem 1.4rem;
+  background: var(--dorado);
+  color: var(--negro);
+  border: 1px solid var(--dorado);
+  font-family: var(--fuente-titulos);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.boton:hover {
+  background: var(--blanco-calido);
+  border-color: var(--blanco-calido);
+}
+
+.boton span {
+  transition: transform 0.15s ease;
+}
+
+.boton:hover span {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton span {
+    transition: none;
+  }
+
+  .boton:hover span {
+    transform: none;
+  }
+}
+
 /* Logotipo (encabezado y pie) */
 .logotipo {
   font-family: var(--fuente-titulos);
@@ -191,20 +232,64 @@ ul {
   }
 }
 
-/* Página de inicio (provisional) */
-.inicio {
-  padding-top: 3rem;
-  padding-bottom: 3rem;
+/* Portada del inicio */
+.portada {
+  position: relative;
+  min-height: min(80vh, 640px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-bottom: 1px solid var(--linea-dorada);
 }
 
-.inicio h1 {
+.portada-imagen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 35% 60%;
+}
+
+.portada-capa {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 10, 9, 0.62);
+}
+
+.portada-contenido {
+  position: relative;
+  padding-top: 5rem;
+  padding-bottom: 3.5rem;
+}
+
+.portada-etiqueta {
+  font-family: var(--fuente-titulos);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
   color: var(--dorado);
   margin-bottom: 0.75rem;
 }
 
-.inicio p {
-  color: var(--texto-suave);
-  max-width: 40rem;
+.portada h1 {
+  font-size: clamp(3rem, 10vw, 6rem);
+  text-wrap: balance;
+}
+
+.portada-linea {
+  display: block;
+  width: 4rem;
+  height: 2px;
+  background: var(--dorado);
+  margin: 1.25rem 0;
+}
+
+.portada-frase {
+  max-width: 34rem;
+  font-size: 1.15rem;
+  margin-bottom: 1.75rem;
 }
 
 /* Pie de página */
