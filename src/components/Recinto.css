@@ -1,0 +1,93 @@
+.recinto {
+  padding: 4rem 0 5rem;
+  border-top: 1px solid var(--linea-dorada);
+}
+
+.recinto-contenido {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .recinto-contenido {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 3.5rem;
+  }
+}
+
+.recinto-foto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid var(--linea);
+}
+
+.recinto-etiqueta {
+  font-family: var(--fuente-titulos);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 0.5rem;
+}
+
+.recinto-linea {
+  display: block;
+  width: 4rem;
+  height: 2px;
+  background: var(--dorado);
+  margin: 1.25rem 0;
+}
+
+.recinto-lista {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.recinto-lista dt {
+  font-family: var(--fuente-titulos);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 0.15rem;
+}
+
+.recinto-lista dd {
+  color: var(--texto-suave);
+}
+
+.recinto-telefono {
+  display: block;
+  width: fit-content;
+  color: var(--blanco-calido);
+}
+
+.recinto-telefono:hover {
+  color: var(--dorado);
+}
+
+.recinto-enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--dorado);
+  font-family: var(--fuente-titulos);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dorado);
+}
+
+.recinto-enlace:hover {
+  color: var(--blanco-calido);
+  border-bottom-color: var(--blanco-calido);
+}
