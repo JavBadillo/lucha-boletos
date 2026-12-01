@@ -3,6 +3,11 @@
   border-top: 1px solid var(--linea-dorada);
 }
 
+.recinto-pagina {
+  padding-top: 3.5rem;
+  border-top: none;
+}
+
 .recinto-contenido {
   display: grid;
   grid-template-columns: 1fr;

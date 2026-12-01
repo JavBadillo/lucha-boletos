@@ -1,9 +1,17 @@
 import { recinto } from '../data/recinto.js'
 import './Recinto.css'
 
-export default function Recinto() {
+// Si principal es true, el título es un h1 (página propia del recinto).
+// Si no, es un h2 (sección dentro del inicio).
+export default function Recinto({ principal = false }) {
+  const Titulo = principal ? 'h1' : 'h2'
+
   return (
-    <section id="recinto" className="recinto" aria-labelledby="titulo-recinto">
+    <section
+      id="recinto"
+      className={principal ? 'recinto recinto-pagina' : 'recinto'}
+      aria-labelledby="titulo-recinto"
+    >
       <div className="contenedor recinto-contenido">
         <img
           className="recinto-foto"
@@ -14,7 +22,7 @@ export default function Recinto() {
 
         <div className="recinto-datos">
           <p className="recinto-etiqueta">Recinto</p>
-          <h2 id="titulo-recinto">{recinto.nombre}</h2>
+          <Titulo id="titulo-recinto">{recinto.nombre}</Titulo>
           <span className="recinto-linea" aria-hidden="true"></span>
 
           <dl className="recinto-lista">

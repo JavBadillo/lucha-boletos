@@ -5,6 +5,8 @@ import ScrollAlInicio from './components/ScrollAlInicio.jsx'
 import Inicio from './pages/Inicio.jsx'
 import Cartelera from './pages/Cartelera.jsx'
 import DetalleEvento from './pages/DetalleEvento.jsx'
+import PaginaRecinto from './pages/PaginaRecinto.jsx'
+import Informacion from './pages/Informacion.jsx'
 import NoEncontrado from './pages/NoEncontrado.jsx'
 
 export default function App() {
@@ -17,6 +19,8 @@ export default function App() {
           <Route path="/" element={<Inicio />} />
           <Route path="/cartelera" element={<Cartelera />} />
           <Route path="/evento/:id" element={<DetalleEvento />} />
+          <Route path="/recinto" element={<PaginaRecinto />} />
+          <Route path="/informacion" element={<Informacion />} />
           <Route path="*" element={<NoEncontrado />} />
         </Routes>
       </main>

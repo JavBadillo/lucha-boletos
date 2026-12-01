@@ -2,11 +2,13 @@ import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import './Encabezado.css'
 
+// Los apartados con ruta ya funcionan.
+// Los que tienen ruta: null se conectarán más adelante.
 const apartados = [
   { nombre: 'Inicio', ruta: '/' },
   { nombre: 'Cartelera', ruta: '/cartelera' },
-  { nombre: 'Recinto', ruta: null },
-  { nombre: 'Información', ruta: null },
+  { nombre: 'Recinto', ruta: '/recinto' },
+  { nombre: 'Información', ruta: '/informacion' },
   { nombre: 'Mi cuenta', ruta: null },
   { nombre: 'Carrito', ruta: null },
 ]
