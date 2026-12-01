@@ -1,0 +1,147 @@
+.evento {
+  padding: 2.5rem 0 5rem;
+}
+
+.evento-volver {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.evento-volver:hover {
+  color: var(--dorado);
+}
+
+.evento-columnas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.evento-cartel {
+  width: 100%;
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+.evento-cartel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--linea);
+}
+
+@media (min-width: 860px) {
+  .evento-columnas {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  .evento-cartel {
+    max-width: none;
+    margin: 0;
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+.evento-info h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  text-wrap: balance;
+}
+
+.evento-datos {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.evento-datos dt {
+  font-family: var(--fuente-titulos);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 0.15rem;
+}
+
+.evento-datos dd {
+  color: var(--blanco-calido);
+}
+
+.evento-fecha::first-letter {
+  text-transform: uppercase;
+}
+
+/* Precios */
+.evento-precios {
+  margin-top: 2.5rem;
+}
+
+.evento-precios h2 {
+  font-size: 1.9rem;
+}
+
+.precios-grupo {
+  margin-top: 1.25rem;
+}
+
+.precios-zona {
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
+  color: var(--dorado);
+}
+
+.precios-lista li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.precios-lista span {
+  color: var(--texto-suave);
+}
+
+.precios-lista strong {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compra */
+.evento-comprar {
+  margin-top: 2.5rem;
+}
+
+.evento-comprar .boton {
+  width: 100%;
+}
+
+.boton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.boton:disabled:hover {
+  background: var(--dorado);
+  border-color: var(--dorado);
+}
+
+.boton:disabled:hover span {
+  transform: none;
+}
+
+.evento-nota {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}

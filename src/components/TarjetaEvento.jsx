@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import { recinto } from '../data/recinto.js'
 import {
   formatearFecha,
   formatearHora,
@@ -5,15 +7,22 @@ import {
 } from '../utils/formato.js'
 
 export default function TarjetaEvento({ evento }) {
+  const rutaEvento = `/evento/${evento.id}`
+
   return (
     <article className="tarjeta">
-      <a href="#" className="tarjeta-cartel" tabIndex={-1} aria-hidden="true">
+      <Link
+        to={rutaEvento}
+        className="tarjeta-cartel"
+        tabIndex={-1}
+        aria-hidden="true"
+      >
         <img
           src={evento.cartel}
           alt={`Cartel oficial de ${evento.nombre}`}
           loading="lazy"
         />
-      </a>
+      </Link>
 
       <div className="tarjeta-cuerpo">
         <h3>{evento.nombre}</h3>
@@ -21,16 +30,16 @@ export default function TarjetaEvento({ evento }) {
           {formatearFecha(evento.fecha)} · {formatearHora(evento.hora)}
         </p>
         <p className="tarjeta-lugar">
-          {evento.recinto} · {evento.ciudad}
+          {recinto.nombre} · {recinto.ciudad}
         </p>
         {evento.precioDesde !== undefined && (
           <p className="tarjeta-precio">
             Desde {formatearPrecio(evento.precioDesde)}
           </p>
         )}
-        <a href="#" className="boton">
+        <Link to={rutaEvento} className="boton">
           Ver evento <span aria-hidden="true">→</span>
-        </a>
+        </Link>
       </div>
     </article>
   )
