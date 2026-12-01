@@ -1,0 +1,27 @@
+.pagina {
+  padding: 3.5rem 0 5rem;
+}
+
+.pagina-etiqueta {
+  font-family: var(--fuente-titulos);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 0.5rem;
+}
+
+.pagina-linea {
+  display: block;
+  width: 4rem;
+  height: 2px;
+  background: var(--dorado);
+  margin: 1.25rem 0;
+}
+
+.pagina-intro {
+  max-width: 38rem;
+  color: var(--texto-suave);
+  margin-bottom: 2.5rem;
+}

@@ -1,23 +1,29 @@
 import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
+import './Encabezado.css'
 
 const apartados = [
-  'Inicio',
-  'Cartelera',
-  'Recinto',
-  'Información',
-  'Mi cuenta',
-  'Carrito',
+  { nombre: 'Inicio', ruta: '/' },
+  { nombre: 'Cartelera', ruta: '/cartelera' },
+  { nombre: 'Recinto', ruta: null },
+  { nombre: 'Información', ruta: null },
+  { nombre: 'Mi cuenta', ruta: null },
+  { nombre: 'Carrito', ruta: null },
 ]
 
 export default function Encabezado() {
   const [menuAbierto, setMenuAbierto] = useState(false)
 
+  function cerrarMenu() {
+    setMenuAbierto(false)
+  }
+
   return (
     <header className="encabezado">
       <div className="contenedor encabezado-contenido">
-        <a href="#" className="logotipo">
+        <Link to="/" className="logotipo" onClick={cerrarMenu}>
           Lucha<span>Boletos</span>
-        </a>
+        </Link>
 
         <button
           type="button"
@@ -36,10 +42,26 @@ export default function Encabezado() {
         >
           <ul>
             {apartados.map((apartado) => (
-              <li key={apartado}>
-                <a href="#" onClick={() => setMenuAbierto(false)}>
-                  {apartado}
-                </a>
+              <li key={apartado.nombre}>
+                {apartado.ruta ? (
+                  <NavLink
+                    to={apartado.ruta}
+                    end={apartado.ruta === '/'}
+                    onClick={cerrarMenu}
+                  >
+                    {apartado.nombre}
+                  </NavLink>
+                ) : (
+                  <a
+                    href="#"
+                    onClick={(evento) => {
+                      evento.preventDefault()
+                      cerrarMenu()
+                    }}
+                  >
+                    {apartado.nombre}
+                  </a>
+                )}
               </li>
             ))}
           </ul>

@@ -1,0 +1,10 @@
+
+.navegacion a.active {
+  color: var(--dorado);
+}
+
+@media (min-width: 860px) {
+  .navegacion a.active {
+    border-bottom-color: var(--dorado);
+  }
+}
