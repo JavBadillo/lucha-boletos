@@ -27,7 +27,7 @@ export default function TarjetaEvento({ evento }) {
       <div className="tarjeta-cuerpo">
         <h3>{evento.nombre}</h3>
         <p className="tarjeta-fecha">
-          {formatearFecha(evento.fecha)} · {formatearHora(evento.hora)}
+          {formatearFecha(evento.inicio)} · {formatearHora(evento.inicio)}
         </p>
         <p className="tarjeta-lugar">
           {recinto.nombre} · {recinto.ciudad}

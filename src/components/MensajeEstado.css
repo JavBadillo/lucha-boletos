@@ -1,0 +1,12 @@
+.mensaje-estado {
+  max-width: 40rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--linea);
+  border-left: 4px solid var(--dorado);
+  color: var(--texto-suave);
+}
+
+.mensaje-estado-error {
+  border-left-color: var(--rojo);
+  color: var(--blanco-calido);
+}

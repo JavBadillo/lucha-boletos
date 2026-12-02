@@ -1,6 +1,4 @@
-import { eventos } from '../data/eventos.js'
-import TarjetaEvento from '../components/TarjetaEvento.jsx'
-import '../components/ProximosEventos.css'
+import ListaEventos from '../components/ListaEventos.jsx'
 import './Paginas.css'
 
 export default function Cartelera() {
@@ -12,11 +10,7 @@ export default function Cartelera() {
         <span className="pagina-linea" aria-hidden="true"></span>
         <p className="pagina-intro">Todas las funciones de la arena.</p>
 
-        <div className="rejilla-eventos">
-          {eventos.map((evento) => (
-            <TarjetaEvento key={evento.id} evento={evento} />
-          ))}
-        </div>
+        <ListaEventos />
       </div>
     </section>
   )

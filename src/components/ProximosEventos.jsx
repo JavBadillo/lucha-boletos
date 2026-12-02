@@ -1,5 +1,4 @@
-import { eventos } from '../data/eventos.js'
-import TarjetaEvento from './TarjetaEvento.jsx'
+import ListaEventos from './ListaEventos.jsx'
 import './ProximosEventos.css'
 
 export default function ProximosEventos() {
@@ -11,11 +10,7 @@ export default function ProximosEventos() {
           <span className="eventos-linea" aria-hidden="true"></span>
         </div>
 
-        <div className="rejilla-eventos">
-          {eventos.map((evento) => (
-            <TarjetaEvento key={evento.id} evento={evento} />
-          ))}
-        </div>
+        <ListaEventos />
       </div>
     </section>
   )

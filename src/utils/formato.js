@@ -1,4 +1,7 @@
+// Oaxaca usa la hora del centro de México.
+const ZONA_HORARIA = 'America/Mexico_City'
 
+// Convierte un número en pesos mexicanos: 250 -> "$250"
 export function formatearPrecio(cantidad) {
   return new Intl.NumberFormat('es-MX', {
     style: 'currency',
@@ -8,11 +11,10 @@ export function formatearPrecio(cantidad) {
   }).format(cantidad)
 }
 
-
-export function formatearFecha(fechaTexto) {
-
-  const fecha = new Date(`${fechaTexto}T12:00:00`)
-  return fecha.toLocaleDateString('es-MX', {
+// Convierte un momento de la base de datos en "domingo, 29 de noviembre de 2026"
+export function formatearFecha(instante) {
+  return new Date(instante).toLocaleDateString('es-MX', {
+    timeZone: ZONA_HORARIA,
     weekday: 'long',
     day: 'numeric',
     month: 'long',
@@ -20,9 +22,10 @@ export function formatearFecha(fechaTexto) {
   })
 }
 
-export function formatearHora(horaTexto) {
-  const fecha = new Date(`2026-01-01T${horaTexto}:00`)
-  return fecha.toLocaleTimeString('es-MX', {
+// Convierte un momento de la base de datos en "5:30 p.m."
+export function formatearHora(instante) {
+  return new Date(instante).toLocaleTimeString('es-MX', {
+    timeZone: ZONA_HORARIA,
     hour: 'numeric',
     minute: '2-digit',
     hour12: true,

@@ -1,11 +1,12 @@
 import { Link, useParams } from 'react-router-dom'
-import { eventos } from '../data/eventos.js'
+import { useEvento } from '../hooks/useEventos.js'
 import { recinto } from '../data/recinto.js'
 import {
   formatearFecha,
   formatearHora,
   formatearPrecio,
 } from '../utils/formato.js'
+import MensajeEstado from '../components/MensajeEstado.jsx'
 import NoEncontrado from './NoEncontrado.jsx'
 import '../components/Recinto.css'
 import './Paginas.css'
@@ -13,7 +14,33 @@ import './DetalleEvento.css'
 
 export default function DetalleEvento() {
   const { id } = useParams()
-  const evento = eventos.find((e) => e.id === id)
+  const { evento, cargando, error } = useEvento(id)
+
+  if (cargando) {
+    return (
+      <section className="evento">
+        <div className="contenedor">
+          <MensajeEstado>Cargando la función…</MensajeEstado>
+        </div>
+      </section>
+    )
+  }
+
+  if (error) {
+    return (
+      <section className="evento">
+        <div className="contenedor">
+          <Link to="/cartelera" className="evento-volver">
+            <span aria-hidden="true">←</span> Cartelera
+          </Link>
+          <MensajeEstado tipo="error">
+            No se pudo cargar la función. Revisa tu conexión a internet y
+            vuelve a intentarlo.
+          </MensajeEstado>
+        </div>
+      </section>
+    )
+  }
 
   if (!evento) {
     return <NoEncontrado />
@@ -44,11 +71,11 @@ export default function DetalleEvento() {
             <dl className="evento-datos">
               <div>
                 <dt>Fecha</dt>
-                <dd className="evento-fecha">{formatearFecha(evento.fecha)}</dd>
+                <dd className="evento-fecha">{formatearFecha(evento.inicio)}</dd>
               </div>
               <div>
                 <dt>Hora</dt>
-                <dd>{formatearHora(evento.hora)}</dd>
+                <dd>{formatearHora(evento.inicio)}</dd>
               </div>
               <div>
                 <dt>Lugar</dt>
