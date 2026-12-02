@@ -9,7 +9,7 @@ const apartados = [
   { nombre: 'Cartelera', ruta: '/cartelera' },
   { nombre: 'Recinto', ruta: '/recinto' },
   { nombre: 'Información', ruta: '/informacion' },
-  { nombre: 'Mi cuenta', ruta: null },
+  { nombre: 'Mi cuenta', ruta: '/mi-cuenta' },
   { nombre: 'Carrito', ruta: null },
 ]
 

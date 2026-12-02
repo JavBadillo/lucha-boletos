@@ -7,6 +7,7 @@ import Cartelera from './pages/Cartelera.jsx'
 import DetalleEvento from './pages/DetalleEvento.jsx'
 import PaginaRecinto from './pages/PaginaRecinto.jsx'
 import Informacion from './pages/Informacion.jsx'
+import MiCuenta from './pages/MiCuenta.jsx'
 import NoEncontrado from './pages/NoEncontrado.jsx'
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
           <Route path="/evento/:id" element={<DetalleEvento />} />
           <Route path="/recinto" element={<PaginaRecinto />} />
           <Route path="/informacion" element={<Informacion />} />
+          <Route path="/mi-cuenta" element={<MiCuenta />} />
           <Route path="*" element={<NoEncontrado />} />
         </Routes>
       </main>

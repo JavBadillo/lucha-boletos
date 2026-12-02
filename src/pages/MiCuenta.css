@@ -1,0 +1,130 @@
+/* Selector: Iniciar sesión / Crear cuenta */
+.acceso {
+  max-width: 28rem;
+}
+
+.acceso-modos {
+  display: flex;
+  border-bottom: 1px solid var(--linea);
+  margin-bottom: 1.75rem;
+}
+
+.acceso-modo {
+  flex: 1;
+  min-height: 44px;
+  padding: 0.75rem 0.5rem;
+  margin-bottom: -1px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--texto-suave);
+  font-family: var(--fuente-titulos);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.acceso-modo:hover {
+  color: var(--blanco-calido);
+}
+
+.acceso-modo.activo {
+  color: var(--dorado);
+  border-bottom-color: var(--dorado);
+}
+
+/* Formulario */
+.acceso-formulario {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.campo {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.campo label {
+  font-family: var(--fuente-titulos);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dorado);
+}
+
+.campo input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.9rem;
+  background: var(--negro-secundario);
+  color: var(--blanco-calido);
+  border: 1px solid var(--linea);
+  border-radius: 0;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.campo input:focus {
+  border-color: var(--dorado);
+}
+
+.campo-ayuda {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.acceso-formulario .boton {
+  width: 100%;
+}
+
+/* Panel con sesión iniciada */
+.cuenta-datos {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 28rem;
+  margin-bottom: 2rem;
+}
+
+.cuenta-datos dt {
+  font-family: var(--fuente-titulos);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 0.15rem;
+}
+
+.cuenta-datos dd {
+  overflow-wrap: anywhere;
+}
+
+/* Botón secundario: solo borde */
+.boton-secundario {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.9rem 1.4rem;
+  background: transparent;
+  color: var(--dorado);
+  border: 1px solid var(--dorado);
+  font-family: var(--fuente-titulos);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.boton-secundario:hover {
+  background: var(--dorado);
+  color: var(--negro);
+}
+
+.boton-secundario:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
