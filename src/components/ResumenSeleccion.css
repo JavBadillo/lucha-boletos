@@ -1,0 +1,101 @@
+.resumen {
+  padding: 1.25rem;
+  background: var(--negro-secundario);
+  border: 1px solid var(--linea);
+  border-top: 2px solid var(--dorado);
+}
+
+@media (min-width: 1024px) {
+  .resumen {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+.resumen-encabezado {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.resumen-encabezado h2 {
+  font-size: 1.6rem;
+}
+
+.resumen-contador {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.resumen .mensaje-estado {
+  margin-bottom: 1rem;
+}
+
+.resumen-vacio {
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+}
+
+.resumen-lista li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.resumen-asiento {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.resumen-asiento strong {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--blanco-calido);
+}
+
+.resumen-quitar,
+.resumen-quitar-todos {
+  min-height: 44px;
+  padding: 0.4rem 0;
+  background: transparent;
+  border: none;
+  color: var(--dorado);
+  font-family: var(--fuente-titulos);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.resumen-quitar:hover,
+.resumen-quitar-todos:hover {
+  color: var(--blanco-calido);
+}
+
+.resumen-quitar-todos {
+  margin-top: 0.5rem;
+}
+
+.resumen-pie {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--linea);
+}
+
+.resumen-nota {
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.resumen-pie .boton {
+  width: 100%;
+}

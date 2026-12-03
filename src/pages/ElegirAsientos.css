@@ -1,0 +1,120 @@
+.asientos-volver {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.asientos-volver:hover {
+  color: var(--dorado);
+}
+
+/* Plano general y lista de secciones */
+.asientos-general {
+  display: grid;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 860px) {
+  .asientos-general {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}
+
+.asientos-subtitulo {
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.secciones-lista {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.seccion-boton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  background: var(--negro-secundario);
+  color: var(--blanco-calido);
+  border: 1px solid var(--linea);
+  border-left: 4px solid transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.seccion-boton:hover {
+  border-color: var(--linea-dorada);
+}
+
+.seccion-boton.activa {
+  border-color: var(--dorado);
+}
+
+.seccion-nombre {
+  font-family: var(--fuente-titulos);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.seccion-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+}
+
+.seccion-libres {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.seccion-elegidos {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--dorado);
+}
+
+.asientos-nota {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+/* Asientos de la sección elegida y resumen */
+.asientos-detalle {
+  padding-top: 2rem;
+  border-top: 1px solid var(--linea-dorada);
+  scroll-margin-top: 1rem;
+}
+
+.asientos-detalle h2 {
+  font-size: 1.9rem;
+  margin-bottom: 1rem;
+}
+
+.asientos-seleccion {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .asientos-seleccion {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: start;
+  }
+}

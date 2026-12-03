@@ -122,12 +122,12 @@ export default function DetalleEvento() {
             </div>
 
             <div className="evento-comprar">
-              <button type="button" className="boton" disabled>
-                Comprar boletos <span aria-hidden="true">→</span>
-              </button>
+              <Link to={`/evento/${evento.id}/asientos`} className="boton">
+                Elegir asientos <span aria-hidden="true">→</span>
+              </Link>
               <p className="evento-nota">
-                La compra en línea se activará en una etapa posterior del
-                proyecto.
+                Elige tus lugares en el plano de la arena. El pago en línea se
+                activará en una etapa posterior del proyecto.
               </p>
             </div>
           </div>

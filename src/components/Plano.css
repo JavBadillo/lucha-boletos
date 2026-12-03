@@ -1,0 +1,188 @@
+/* ===== Plano general (SVG) ===== */
+.plano-general {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 40rem;
+  font-family: var(--fuente-titulos);
+}
+
+.plano-general text {
+  fill: var(--blanco-calido);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+.plano-general .plano-texto-suave {
+  fill: var(--texto-suave);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.plano-general .plano-texto-ring {
+  font-size: 20px;
+  letter-spacing: 0.2em;
+}
+
+.plano-general-entrada {
+  fill: none;
+  stroke: var(--dorado);
+  stroke-opacity: 0.6;
+  stroke-dasharray: 6 5;
+}
+
+.plano-general-ring {
+  fill: #2a2622;
+  stroke: var(--blanco-calido);
+  stroke-opacity: 0.35;
+}
+
+.plano-general-pasarela {
+  fill: #2a2622;
+}
+
+.plano-seccion {
+  cursor: pointer;
+}
+
+.plano-seccion rect {
+  fill: var(--negro-secundario);
+  stroke: var(--dorado);
+  stroke-opacity: 0.45;
+}
+
+.plano-seccion:hover rect {
+  fill: #241f1a;
+  stroke-opacity: 1;
+}
+
+.plano-seccion.activa rect {
+  fill: rgba(201, 163, 74, 0.22);
+  stroke-opacity: 1;
+  stroke-width: 2;
+}
+
+.plano-seccion.activa text {
+  fill: var(--dorado);
+}
+
+/* ===== Vista de una sección ===== */
+.vista-seccion-desliza {
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.vista-seccion-rejilla {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.vista-ring {
+  margin: 0 0 0.6rem 4.25rem;
+  padding: 0.35rem;
+  background: #2a2622;
+  text-align: center;
+  font-family: var(--fuente-titulos);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.vista-fila {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vista-fila-nombre {
+  flex: none;
+  width: 4rem;
+  font-family: var(--fuente-titulos);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dorado);
+}
+
+.vista-pasarela {
+  flex: none;
+  width: 28px;
+  align-self: stretch;
+  background: #2a2622;
+}
+
+/* ===== Asientos y sus estados ===== */
+.asiento {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  font-family: var(--fuente-texto);
+  font-size: 0.62rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.asiento:disabled {
+  cursor: not-allowed;
+}
+
+.asiento-available {
+  background: var(--blanco-calido);
+  color: var(--negro);
+}
+
+.asiento.asiento-available:hover {
+  border-color: var(--dorado);
+}
+
+.asiento-selected {
+  background: var(--dorado);
+  color: var(--negro);
+  border-color: var(--blanco-calido);
+}
+
+.asiento-reserved {
+  background: transparent;
+  border-color: var(--rojo);
+  color: #d8636b;
+}
+
+.asiento-sold {
+  background: #3a3632;
+  color: #7a736a;
+}
+
+/* ===== Leyenda ===== */
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.asiento-muestra {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+}
