@@ -1,0 +1,214 @@
+.carrito-pedidos {
+  display: grid;
+  gap: 2rem;
+  max-width: 44rem;
+}
+
+.carrito-pedido {
+  padding: 1.5rem;
+  background: var(--negro-secundario);
+  border: 1px solid var(--linea);
+  border-top: 2px solid var(--dorado);
+}
+
+.carrito-encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.carrito-encabezado h2 {
+  font-size: 1.9rem;
+}
+
+.carrito-fecha {
+  font-size: 0.95rem;
+  color: var(--dorado);
+}
+
+.carrito-fecha::first-letter {
+  text-transform: uppercase;
+}
+
+.carrito-tiempo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.carrito-reloj {
+  font-family: var(--fuente-titulos);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--dorado);
+  font-variant-numeric: tabular-nums;
+}
+
+.carrito-tiempo-texto {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.carrito-pedido .mensaje-estado {
+  margin-bottom: 1rem;
+}
+
+/* Cada renglón: datos, precio y controles */
+.carrito-lista li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.carrito-renglon {
+  flex: 1 1 12rem;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.carrito-renglon strong {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--blanco-calido);
+}
+
+.carrito-precio {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.carrito-renglon-acciones {
+  display: flex;
+  align-items: center;
+}
+
+.carrito-quitar {
+  min-height: 44px;
+  padding: 0.4rem 0;
+  background: transparent;
+  border: none;
+  color: var(--dorado);
+  font-family: var(--fuente-titulos);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.carrito-quitar:hover {
+  color: var(--blanco-calido);
+}
+
+.carrito-cantidad {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.carrito-cantidad button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  color: var(--dorado);
+  border: 1px solid var(--dorado);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.carrito-cantidad button:hover {
+  background: var(--dorado);
+  color: var(--negro);
+}
+
+.carrito-cantidad span {
+  min-width: 2ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.carrito-quitar:disabled,
+.carrito-cantidad button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: transparent;
+  color: var(--dorado);
+}
+
+/* Total y acciones */
+.carrito-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 1rem 0 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--linea-dorada);
+}
+
+.carrito-total span {
+  font-family: var(--fuente-titulos);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.carrito-total strong {
+  font-size: 1.5rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.carrito-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.carrito-cancelar,
+.carrito-enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0;
+  background: transparent;
+  border: none;
+  color: var(--dorado);
+  font-family: var(--fuente-titulos);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.carrito-cancelar:hover,
+.carrito-enlace:hover {
+  color: var(--blanco-calido);
+}
+
+.carrito-cancelar:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.carrito-nota {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.carrito-accion {
+  margin-top: 1rem;
+}

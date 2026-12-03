@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Navigate, useLocation } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient.js'
 import { useSesion } from '../hooks/useSesion.js'
 import MensajeEstado from '../components/MensajeEstado.jsx'
@@ -34,8 +35,22 @@ function traducirError(error) {
   )
 }
 
+// Solo se acepta regresar a una página de esta misma aplicación.
+function rutaSegura(ruta) {
+  if (typeof ruta !== 'string') return null
+  if (!ruta.startsWith('/') || ruta.startsWith('//')) return null
+  return ruta
+}
+
 export default function MiCuenta() {
   const { usuario, perfil, cargando } = useSesion()
+  const location = useLocation()
+  const volver = rutaSegura(location.state?.volver)
+
+  // Si venías del plano o del carrito y ya iniciaste sesión, regresas allá.
+  if (!cargando && usuario && volver) {
+    return <Navigate to={volver} replace />
+  }
 
   let contenido
   if (cargando) {
@@ -43,7 +58,17 @@ export default function MiCuenta() {
   } else if (usuario) {
     contenido = <PanelCuenta usuario={usuario} perfil={perfil} />
   } else {
-    contenido = <FormularioAcceso />
+    contenido = (
+      <>
+        {volver && (
+          <MensajeEstado>
+            Inicia sesión o crea una cuenta para apartar tus boletos. Tu
+            selección está guardada.
+          </MensajeEstado>
+        )}
+        <FormularioAcceso />
+      </>
+    )
   }
 
   return (

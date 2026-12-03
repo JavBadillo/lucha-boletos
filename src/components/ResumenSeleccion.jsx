@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { nombreDeSeccion, seccionDe } from '../utils/plano.js'
 import { formatearPrecio } from '../utils/formato.js'
 import MensajeEstado from './MensajeEstado.jsx'
@@ -9,8 +10,11 @@ export default function ResumenSeleccion({
   totalBoletos,
   maximo,
   aviso,
-  verificacion,
-  onVerificar,
+  necesitaSesion,
+  rutaVolver,
+  continuando,
+  errorContinuar,
+  onContinuar,
   onQuitar,
   onQuitarGeneral,
   onQuitarTodos,
@@ -108,29 +112,6 @@ export default function ResumenSeleccion({
             </strong>
           </div>
 
-          <button
-            type="button"
-            className="resumen-quitar-todos"
-            onClick={onVerificar}
-            disabled={verificacion.estado === 'cargando'}
-          >
-            {verificacion.estado === 'cargando'
-              ? 'Verificando…'
-              : 'Verificar total en el servidor'}
-          </button>
-
-          <div aria-live="polite">
-            {verificacion.estado === 'ok' && (
-              <MensajeEstado>
-                Total verificado por el servidor:{' '}
-                {formatearPrecio(verificacion.total)}
-              </MensajeEstado>
-            )}
-            {verificacion.estado === 'error' && (
-              <MensajeEstado tipo="error">{verificacion.mensaje}</MensajeEstado>
-            )}
-          </div>
-
           {hayFilasCercanas && (
             <p className="resumen-nota">
               No se permiten menores de 3 años en la primera ni en la segunda
@@ -141,12 +122,35 @@ export default function ResumenSeleccion({
       )}
 
       <div className="resumen-pie">
-        <p className="resumen-nota">
-          El servidor verificará los precios antes de reservar tus boletos.
-        </p>
-        <button type="button" className="boton" disabled>
-          Continuar <span aria-hidden="true">→</span>
-        </button>
+        {errorContinuar && (
+          <MensajeEstado tipo="error">{errorContinuar}</MensajeEstado>
+        )}
+
+        {necesitaSesion ? (
+          <>
+            <p className="resumen-nota">
+              Inicia sesión para apartar tus boletos. Tu selección se guardará.
+            </p>
+            <Link to="/mi-cuenta" state={{ volver: rutaVolver }} className="boton">
+              Iniciar sesión para continuar <span aria-hidden="true">→</span>
+            </Link>
+          </>
+        ) : (
+          <>
+            <p className="resumen-nota">
+              Al continuar, tus boletos quedan apartados por 10 minutos.
+            </p>
+            <button
+              type="button"
+              className="boton"
+              onClick={onContinuar}
+              disabled={vacio || faltanPrecios || continuando}
+            >
+              {continuando ? 'Apartando…' : 'Continuar'}
+              {!continuando && <span aria-hidden="true">→</span>}
+            </button>
+          </>
+        )}
       </div>
     </aside>
   )

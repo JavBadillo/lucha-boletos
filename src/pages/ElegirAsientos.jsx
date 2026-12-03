@@ -1,11 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useEvento } from '../hooks/useEventos.js'
 import { useAsientos } from '../hooks/useAsientos.js'
 import { usePrecios } from '../hooks/usePrecios.js'
 import { useGeneralDisponible } from '../hooks/useGeneralDisponible.js'
+import { useSesion } from '../hooks/useSesion.js'
 import { clavePrecio, precioDeAsiento } from '../lib/preciosApi.js'
-import { cotizarCompra } from '../lib/cotizacionApi.js'
+import { reservarBoletos } from '../lib/pedidosApi.js'
+import {
+  borrarSeleccion,
+  guardarSeleccion,
+  leerSeleccion,
+} from '../utils/seleccionGuardada.js'
 import { SECCIONES, nombreDeSeccion, seccionDe } from '../utils/plano.js'
 import { formatearFecha, formatearHora } from '../utils/formato.js'
 import MensajeEstado from '../components/MensajeEstado.jsx'
@@ -18,7 +24,7 @@ import './Paginas.css'
 import './ElegirAsientos.css'
 
 // Máximo de boletos por compra (asientos + entradas generales).
-// El servidor también lo revisa en cotizar_compra.
+// El servidor también lo revisa al reservar.
 const MAXIMO_BOLETOS = 10
 
 // Cuenta cuántos asientos hay en cada estado, sección por sección.
@@ -38,20 +44,24 @@ function contarPorSeccion(asientos) {
 
 export default function ElegirAsientos() {
   const { id } = useParams()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const sesion = useSesion()
   const evento = useEvento(id)
   const asientos = useAsientos(id)
   const precios = usePrecios(id)
   const general = useGeneralDisponible(id)
   const [seccionActiva, setSeccionActiva] = useState(null)
-  const [seleccionados, setSeleccionados] = useState(() => new Set())
-  const [generales, setGenerales] = useState({ adultos: 0, ninos: 0 })
-  const [aviso, setAviso] = useState('')
-  const [verificacion, setVerificacion] = useState({
-    firma: null,
-    estado: 'inicial',
-    total: 0,
-    mensaje: '',
+  const [seleccionados, setSeleccionados] = useState(
+    () => leerSeleccion(id)?.asientos ?? new Set(),
+  )
+  const [generales, setGenerales] = useState(() => {
+    const guardada = leerSeleccion(id)
+    return { adultos: guardada?.adultos ?? 0, ninos: guardada?.ninos ?? 0 }
   })
+  const [aviso, setAviso] = useState('')
+  const [continuando, setContinuando] = useState(false)
+  const [errorContinuar, setErrorContinuar] = useState('')
   const refDetalle = useRef(null)
 
   // Al elegir una sección, la página baja hasta sus asientos.
@@ -61,21 +71,19 @@ export default function ElegirAsientos() {
     }
   }, [seccionActiva])
 
+  // Guarda la selección en el navegador cada vez que cambia.
+  useEffect(() => {
+    guardarSeleccion(id, seleccionados, generales.adultos, generales.ninos)
+  }, [id, seleccionados, generales])
+
   const totalGenerales = generales.adultos + generales.ninos
   const totalBoletos = seleccionados.size + totalGenerales
   const mensajeLimite = `Puedes comprar hasta ${MAXIMO_BOLETOS} boletos por compra.`
 
-  // "Huella" de la selección actual: si cambia, la verificación anterior ya no sirve.
-  const firmaActual = JSON.stringify({
-    asientos: [...seleccionados].sort(),
-    adultos: generales.adultos,
-    ninos: generales.ninos,
-  })
-
-  const verificacionVigente =
-    verificacion.firma === firmaActual
-      ? verificacion
-      : { estado: 'inicial', total: 0, mensaje: '' }
+  function limpiarMensajes() {
+    setAviso('')
+    setErrorContinuar('')
+  }
 
   // Agrega o quita un asiento de la selección.
   function alternarAsiento(asiento) {
@@ -92,14 +100,14 @@ export default function ElegirAsientos() {
       nuevos.add(asiento.id)
     }
 
-    setAviso('')
+    limpiarMensajes()
     setSeleccionados(nuevos)
   }
 
   function quitarAsiento(asientoId) {
     const nuevos = new Set(seleccionados)
     nuevos.delete(asientoId)
-    setAviso('')
+    limpiarMensajes()
     setSeleccionados(nuevos)
   }
 
@@ -119,48 +127,19 @@ export default function ElegirAsientos() {
       }
     }
 
-    setAviso('')
+    limpiarMensajes()
     setGenerales({ ...generales, [tipo]: nuevo })
   }
 
   function quitarGeneral(tipo) {
-    setAviso('')
+    limpiarMensajes()
     setGenerales({ ...generales, [tipo]: 0 })
   }
 
   function quitarTodos() {
-    setAviso('')
+    limpiarMensajes()
     setSeleccionados(new Set())
     setGenerales({ adultos: 0, ninos: 0 })
-  }
-
-  // Pide al servidor el total de la selección actual.
-  async function verificarTotal() {
-    const firma = firmaActual
-    setVerificacion({ firma, estado: 'cargando', total: 0, mensaje: '' })
-
-    try {
-      const resultado = await cotizarCompra({
-        slug: id,
-        asientos: [...seleccionados],
-        adultos: generales.adultos,
-        ninos: generales.ninos,
-      })
-      setVerificacion({
-        firma,
-        estado: 'ok',
-        total: Number(resultado.total),
-        mensaje: '',
-      })
-    } catch (error) {
-      console.error('Error al verificar el total:', error)
-      setVerificacion({
-        firma,
-        estado: 'error',
-        total: 0,
-        mensaje: error.message || 'No se pudo verificar el total. Intenta de nuevo.',
-      })
-    }
   }
 
   if (
@@ -199,9 +178,17 @@ export default function ElegirAsientos() {
   const conteo = contarPorSeccion(asientos.asientos)
   const seccion = SECCIONES.find((s) => s.id === seccionActiva)
 
+  // Solo cuentan los asientos guardados que siguen disponibles.
+  const idsDisponibles = new Set(
+    asientos.asientos.filter((a) => a.estado === 'available').map((a) => a.id),
+  )
+  const seleccionVigente = new Set(
+    [...seleccionados].filter((asientoId) => idsDisponibles.has(asientoId)),
+  )
+
   // Asientos elegidos, cada uno con su precio.
   const elegidos = asientos.asientos
-    .filter((a) => seleccionados.has(a.id))
+    .filter((a) => seleccionVigente.has(a.id))
     .map((a) => ({ ...a, precio: precioDeAsiento(precios.precios, a) }))
 
   // Precios de la entrada general.
@@ -228,6 +215,29 @@ export default function ElegirAsientos() {
   function precioDeFila(numeroFila) {
     if (!seccion) return undefined
     return precios.precios.get(clavePrecio(seccion.zona, numeroFila, 'standard'))
+  }
+
+  // Aparta los boletos en el servidor y lleva al carrito.
+  async function continuar() {
+    setContinuando(true)
+    setErrorContinuar('')
+
+    try {
+      await reservarBoletos({
+        slug: id,
+        asientos: [...seleccionVigente],
+        adultos: generales.adultos,
+        ninos: generales.ninos,
+      })
+      borrarSeleccion(id)
+      navigate('/carrito')
+    } catch (error) {
+      console.error('Error al apartar los boletos:', error)
+      setErrorContinuar(
+        error.message || 'No se pudieron apartar tus boletos. Intenta de nuevo.',
+      )
+      setContinuando(false)
+    }
   }
 
   return (
@@ -307,7 +317,7 @@ export default function ElegirAsientos() {
                   <VistaSeccion
                     asientos={asientos.asientos}
                     seccionId={seccion.id}
-                    seleccionados={seleccionados}
+                    seleccionados={seleccionVigente}
                     onAlternar={alternarAsiento}
                     precioDeFila={precioDeFila}
                   />
@@ -322,11 +332,14 @@ export default function ElegirAsientos() {
             <ResumenSeleccion
               elegidos={elegidos}
               generales={lineasGenerales}
-              totalBoletos={totalBoletos}
+              totalBoletos={seleccionVigente.size + totalGenerales}
               maximo={MAXIMO_BOLETOS}
               aviso={aviso}
-              verificacion={verificacionVigente}
-              onVerificar={verificarTotal}
+              necesitaSesion={!sesion.usuario}
+              rutaVolver={location.pathname}
+              continuando={continuando}
+              errorContinuar={errorContinuar}
+              onContinuar={continuar}
               onQuitar={quitarAsiento}
               onQuitarGeneral={quitarGeneral}
               onQuitarTodos={quitarTodos}

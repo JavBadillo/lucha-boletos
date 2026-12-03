@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500" width="1000" height="1500">
+  <rect width="1000" height="1500" fill="#171411"/>
+  <rect x="40" y="40" width="920" height="1420" fill="none" stroke="#C9A34A" stroke-opacity="0.6" stroke-width="4" stroke-dasharray="24 16"/>
+  <text x="500" y="690" fill="#C9A34A" font-family="'Arial Narrow', Arial, sans-serif" font-size="110" font-weight="700" text-anchor="middle" letter-spacing="10">CARTEL</text>
+  <text x="500" y="810" fill="#C9A34A" font-family="'Arial Narrow', Arial, sans-serif" font-size="96" font-weight="700" text-anchor="middle" letter-spacing="8">POR PUBLICAR</text>
+  <text x="500" y="910" fill="#F2EBDD" fill-opacity="0.7" font-family="Arial, sans-serif" font-size="40" text-anchor="middle" letter-spacing="4">IMAGEN PROVISIONAL</text>
+  <text x="500" y="1390" fill="#F2EBDD" fill-opacity="0.5" font-family="'Arial Narrow', Arial, sans-serif" font-size="44" font-weight="700" text-anchor="middle" letter-spacing="6">LUCHABOLETOS</text>
+</svg>

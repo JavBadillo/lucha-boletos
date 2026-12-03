@@ -9,6 +9,7 @@ import ElegirAsientos from './pages/ElegirAsientos.jsx'
 import PaginaRecinto from './pages/PaginaRecinto.jsx'
 import Informacion from './pages/Informacion.jsx'
 import MiCuenta from './pages/MiCuenta.jsx'
+import Carrito from './pages/Carrito.jsx'
 import NoEncontrado from './pages/NoEncontrado.jsx'
 
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="/recinto" element={<PaginaRecinto />} />
           <Route path="/informacion" element={<Informacion />} />
           <Route path="/mi-cuenta" element={<MiCuenta />} />
+          <Route path="/carrito" element={<Carrito />} />
           <Route path="*" element={<NoEncontrado />} />
         </Routes>
       </main>
