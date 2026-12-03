@@ -2,7 +2,7 @@
 
 Plataforma web de venta de boletos para funciones de lucha libre de la Arena Pepe Cisneros (Oaxaca). Proyecto escolar, versión 1.
 
-**Sitio publicado:** (pega aquí tu dirección de Vercel)
+**Sitio publicado:** https://lucha-boletos.vercel.app
 
 ## Tecnologías
 React + Vite · Supabase (PostgreSQL, Auth, RLS) · GitHub · Vercel
