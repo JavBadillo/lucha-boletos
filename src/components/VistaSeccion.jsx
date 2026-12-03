@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 import { SECCIONES, posicionEnSeccion, seccionDe } from '../utils/plano.js'
+import { formatearPrecio } from '../utils/formato.js'
 import './Plano.css'
 
 const NOMBRES_ESTADO = {
@@ -32,6 +33,7 @@ export default function VistaSeccion({
   seccionId,
   seleccionados = new Set(),
   onAlternar,
+  precioDeFila,
 }) {
   const seccion = SECCIONES.find((s) => s.id === seccionId)
   const filas = armarFilas(asientos, seccionId)
@@ -45,46 +47,55 @@ export default function VistaSeccion({
             {esEspecial ? 'Ring · detrás de la sección 1–20' : 'Ring'}
           </div>
 
-          {filas.map((fila) => (
-            <div
-              key={fila.numero}
-              className="vista-fila"
-              role="group"
-              aria-label={`Fila ${fila.numero}`}
-            >
-              <span className="vista-fila-nombre" aria-hidden="true">
-                Fila {fila.numero}
-              </span>
+          {filas.map((fila) => {
+            const precio = precioDeFila?.(fila.numero)
+            const precioTexto =
+              precio === undefined ? 'precio por confirmar' : formatearPrecio(precio)
 
-              {fila.asientos.map((asiento) => {
-                const posicion = posicionEnSeccion(asiento)
-                const seleccionado = seleccionados.has(asiento.id)
-                const ocupado = asiento.estado !== 'available'
-                const clase = seleccionado ? 'selected' : asiento.estado
-                const estadoTexto = seleccionado
-                  ? 'seleccionado'
-                  : NOMBRES_ESTADO[asiento.estado]
+            return (
+              <div
+                key={fila.numero}
+                className="vista-fila"
+                role="group"
+                aria-label={`Fila ${fila.numero}, ${precioTexto}`}
+              >
+                <span className="vista-fila-nombre" aria-hidden="true">
+                  Fila {fila.numero}
+                  <span className="vista-fila-precio">
+                    {precio === undefined ? '—' : formatearPrecio(precio)}
+                  </span>
+                </span>
 
-                return (
-                  <Fragment key={asiento.id}>
-                    <button
-                      type="button"
-                      className={`asiento asiento-${clase}`}
-                      disabled={ocupado}
-                      aria-pressed={seleccionado}
-                      aria-label={`Fila ${fila.numero}, asiento ${asiento.etiqueta}, ${estadoTexto}`}
-                      onClick={() => onAlternar?.(asiento)}
-                    >
-                      {asiento.etiqueta}
-                    </button>
-                    {seccion?.pasarelaDespuesDe === posicion && (
-                      <span className="vista-pasarela" aria-hidden="true"></span>
-                    )}
-                  </Fragment>
-                )
-              })}
-            </div>
-          ))}
+                {fila.asientos.map((asiento) => {
+                  const posicion = posicionEnSeccion(asiento)
+                  const seleccionado = seleccionados.has(asiento.id)
+                  const ocupado = asiento.estado !== 'available'
+                  const clase = seleccionado ? 'selected' : asiento.estado
+                  const estadoTexto = seleccionado
+                    ? 'seleccionado'
+                    : NOMBRES_ESTADO[asiento.estado]
+
+                  return (
+                    <Fragment key={asiento.id}>
+                      <button
+                        type="button"
+                        className={`asiento asiento-${clase}`}
+                        disabled={ocupado}
+                        aria-pressed={seleccionado}
+                        aria-label={`Fila ${fila.numero}, asiento ${asiento.etiqueta}, ${estadoTexto}`}
+                        onClick={() => onAlternar?.(asiento)}
+                      >
+                        {asiento.etiqueta}
+                      </button>
+                      {seccion?.pasarelaDespuesDe === posicion && (
+                        <span className="vista-pasarela" aria-hidden="true"></span>
+                      )}
+                    </Fragment>
+                  )
+                })}
+              </div>
+            )
+          })}
         </div>
       </div>
 

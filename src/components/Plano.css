@@ -100,13 +100,26 @@
 
 .vista-fila-nombre {
   flex: none;
+  display: flex;
+  flex-direction: column;
   width: 4rem;
+  line-height: 1.15;
   font-family: var(--fuente-titulos);
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--dorado);
+}
+
+.vista-fila-precio {
+  font-family: var(--fuente-texto);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
 }
 
 .vista-pasarela {

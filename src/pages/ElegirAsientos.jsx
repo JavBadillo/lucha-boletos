@@ -2,18 +2,24 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useEvento } from '../hooks/useEventos.js'
 import { useAsientos } from '../hooks/useAsientos.js'
+import { usePrecios } from '../hooks/usePrecios.js'
+import { useGeneralDisponible } from '../hooks/useGeneralDisponible.js'
+import { clavePrecio, precioDeAsiento } from '../lib/preciosApi.js'
+import { cotizarCompra } from '../lib/cotizacionApi.js'
 import { SECCIONES, nombreDeSeccion, seccionDe } from '../utils/plano.js'
 import { formatearFecha, formatearHora } from '../utils/formato.js'
 import MensajeEstado from '../components/MensajeEstado.jsx'
 import PlanoGeneral from '../components/PlanoGeneral.jsx'
 import VistaSeccion from '../components/VistaSeccion.jsx'
+import EntradaGeneral from '../components/EntradaGeneral.jsx'
 import ResumenSeleccion from '../components/ResumenSeleccion.jsx'
 import NoEncontrado from './NoEncontrado.jsx'
 import './Paginas.css'
 import './ElegirAsientos.css'
 
-// Máximo de asientos por compra. El servidor también lo revisará en la Etapa 10.
-const MAXIMO_ASIENTOS = 10
+// Máximo de boletos por compra (asientos + entradas generales).
+// El servidor también lo revisa en cotizar_compra.
+const MAXIMO_BOLETOS = 10
 
 // Cuenta cuántos asientos hay en cada estado, sección por sección.
 function contarPorSeccion(asientos) {
@@ -34,9 +40,18 @@ export default function ElegirAsientos() {
   const { id } = useParams()
   const evento = useEvento(id)
   const asientos = useAsientos(id)
+  const precios = usePrecios(id)
+  const general = useGeneralDisponible(id)
   const [seccionActiva, setSeccionActiva] = useState(null)
   const [seleccionados, setSeleccionados] = useState(() => new Set())
+  const [generales, setGenerales] = useState({ adultos: 0, ninos: 0 })
   const [aviso, setAviso] = useState('')
+  const [verificacion, setVerificacion] = useState({
+    firma: null,
+    estado: 'inicial',
+    total: 0,
+    mensaje: '',
+  })
   const refDetalle = useRef(null)
 
   // Al elegir una sección, la página baja hasta sus asientos.
@@ -46,6 +61,22 @@ export default function ElegirAsientos() {
     }
   }, [seccionActiva])
 
+  const totalGenerales = generales.adultos + generales.ninos
+  const totalBoletos = seleccionados.size + totalGenerales
+  const mensajeLimite = `Puedes comprar hasta ${MAXIMO_BOLETOS} boletos por compra.`
+
+  // "Huella" de la selección actual: si cambia, la verificación anterior ya no sirve.
+  const firmaActual = JSON.stringify({
+    asientos: [...seleccionados].sort(),
+    adultos: generales.adultos,
+    ninos: generales.ninos,
+  })
+
+  const verificacionVigente =
+    verificacion.firma === firmaActual
+      ? verificacion
+      : { estado: 'inicial', total: 0, mensaje: '' }
+
   // Agrega o quita un asiento de la selección.
   function alternarAsiento(asiento) {
     if (asiento.estado !== 'available') return
@@ -54,8 +85,8 @@ export default function ElegirAsientos() {
 
     if (nuevos.has(asiento.id)) {
       nuevos.delete(asiento.id)
-    } else if (nuevos.size >= MAXIMO_ASIENTOS) {
-      setAviso(`Puedes elegir hasta ${MAXIMO_ASIENTOS} asientos por compra.`)
+    } else if (totalBoletos >= MAXIMO_BOLETOS) {
+      setAviso(mensajeLimite)
       return
     } else {
       nuevos.add(asiento.id)
@@ -72,12 +103,72 @@ export default function ElegirAsientos() {
     setSeleccionados(nuevos)
   }
 
+  // Suma o resta un boleto general ('adultos' o 'ninos').
+  function cambiarGeneral(tipo, cambio) {
+    const nuevo = generales[tipo] + cambio
+    if (nuevo < 0) return
+
+    if (cambio > 0) {
+      if (totalBoletos >= MAXIMO_BOLETOS) {
+        setAviso(mensajeLimite)
+        return
+      }
+      if (totalGenerales >= general.disponibles) {
+        setAviso('Ya no quedan más lugares en la entrada general.')
+        return
+      }
+    }
+
+    setAviso('')
+    setGenerales({ ...generales, [tipo]: nuevo })
+  }
+
+  function quitarGeneral(tipo) {
+    setAviso('')
+    setGenerales({ ...generales, [tipo]: 0 })
+  }
+
   function quitarTodos() {
     setAviso('')
     setSeleccionados(new Set())
+    setGenerales({ adultos: 0, ninos: 0 })
   }
 
-  if (evento.cargando || asientos.cargando) {
+  // Pide al servidor el total de la selección actual.
+  async function verificarTotal() {
+    const firma = firmaActual
+    setVerificacion({ firma, estado: 'cargando', total: 0, mensaje: '' })
+
+    try {
+      const resultado = await cotizarCompra({
+        slug: id,
+        asientos: [...seleccionados],
+        adultos: generales.adultos,
+        ninos: generales.ninos,
+      })
+      setVerificacion({
+        firma,
+        estado: 'ok',
+        total: Number(resultado.total),
+        mensaje: '',
+      })
+    } catch (error) {
+      console.error('Error al verificar el total:', error)
+      setVerificacion({
+        firma,
+        estado: 'error',
+        total: 0,
+        mensaje: error.message || 'No se pudo verificar el total. Intenta de nuevo.',
+      })
+    }
+  }
+
+  if (
+    evento.cargando ||
+    asientos.cargando ||
+    precios.cargando ||
+    general.cargando
+  ) {
     return (
       <section className="pagina">
         <div className="contenedor">
@@ -87,7 +178,7 @@ export default function ElegirAsientos() {
     )
   }
 
-  if (evento.error || asientos.error) {
+  if (evento.error || asientos.error || precios.error || general.error) {
     return (
       <section className="pagina">
         <div className="contenedor">
@@ -106,12 +197,37 @@ export default function ElegirAsientos() {
 
   const datos = evento.evento
   const conteo = contarPorSeccion(asientos.asientos)
-  const elegidos = asientos.asientos.filter((a) => seleccionados.has(a.id))
+  const seccion = SECCIONES.find((s) => s.id === seccionActiva)
+
+  // Asientos elegidos, cada uno con su precio.
+  const elegidos = asientos.asientos
+    .filter((a) => seleccionados.has(a.id))
+    .map((a) => ({ ...a, precio: precioDeAsiento(precios.precios, a) }))
+
+  // Precios de la entrada general.
+  const precioAdulto = precios.precios.get(
+    clavePrecio('Entrada general', null, 'adult'),
+  )
+  const precioNino = precios.precios.get(
+    clavePrecio('Entrada general', null, 'child'),
+  )
+
+  // Renglones de entrada general para el resumen (solo los que tienen cantidad).
+  const lineasGenerales = [
+    { tipo: 'adultos', etiqueta: 'Adultos', cantidad: generales.adultos, precio: precioAdulto },
+    { tipo: 'ninos', etiqueta: 'Niños', cantidad: generales.ninos, precio: precioNino },
+  ].filter((linea) => linea.cantidad > 0)
 
   const elegidosPorSeccion = {}
   for (const asiento of elegidos) {
     const seccionId = seccionDe(asiento)
     elegidosPorSeccion[seccionId] = (elegidosPorSeccion[seccionId] ?? 0) + 1
+  }
+
+  // Precio de una fila de la sección elegida.
+  function precioDeFila(numeroFila) {
+    if (!seccion) return undefined
+    return precios.precios.get(clavePrecio(seccion.zona, numeroFila, 'standard'))
   }
 
   return (
@@ -167,27 +283,33 @@ export default function ElegirAsientos() {
                 )
               })}
             </ul>
-            <p className="asientos-nota">
-              Entrada general: sin asiento numerado. Se elegirá por cantidad
-              próximamente.
-            </p>
+
+            <EntradaGeneral
+              disponibles={general.disponibles}
+              precioAdulto={precioAdulto}
+              precioNino={precioNino}
+              adultos={generales.adultos}
+              ninos={generales.ninos}
+              onCambiar={cambiarGeneral}
+            />
           </div>
         </div>
 
         <div ref={refDetalle} className="asientos-detalle">
           <div className="asientos-seleccion">
             <div>
-              {seccionActiva ? (
+              {seccion ? (
                 <>
                   <a href="#plano-general" className="asientos-volver">
                     <span aria-hidden="true">↑</span> Cambiar sección
                   </a>
-                  <h2>{nombreDeSeccion(seccionActiva)}</h2>
+                  <h2>{nombreDeSeccion(seccion.id)}</h2>
                   <VistaSeccion
                     asientos={asientos.asientos}
-                    seccionId={seccionActiva}
+                    seccionId={seccion.id}
                     seleccionados={seleccionados}
                     onAlternar={alternarAsiento}
+                    precioDeFila={precioDeFila}
                   />
                 </>
               ) : (
@@ -199,9 +321,14 @@ export default function ElegirAsientos() {
 
             <ResumenSeleccion
               elegidos={elegidos}
-              maximo={MAXIMO_ASIENTOS}
+              generales={lineasGenerales}
+              totalBoletos={totalBoletos}
+              maximo={MAXIMO_BOLETOS}
               aviso={aviso}
+              verificacion={verificacionVigente}
+              onVerificar={verificarTotal}
               onQuitar={quitarAsiento}
+              onQuitarGeneral={quitarGeneral}
               onQuitarTodos={quitarTodos}
             />
           </div>

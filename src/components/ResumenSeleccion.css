@@ -40,11 +40,12 @@
   color: var(--texto-suave);
 }
 
+/* Cada asiento: datos | precio | quitar */
 .resumen-lista li {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--linea);
 }
@@ -58,6 +59,11 @@
   font-size: 1rem;
   font-weight: 500;
   color: var(--blanco-calido);
+}
+
+.resumen-precio {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .resumen-quitar,
@@ -84,6 +90,31 @@
   margin-top: 0.5rem;
 }
 
+/* Total */
+.resumen-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--linea-dorada);
+}
+
+.resumen-total span {
+  font-family: var(--fuente-titulos);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.resumen-total strong {
+  font-size: 1.4rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
 .resumen-pie {
   margin-top: 1.5rem;
   padding-top: 1.25rem;
@@ -91,6 +122,7 @@
 }
 
 .resumen-nota {
+  margin-top: 0.75rem;
   margin-bottom: 0.75rem;
   font-size: 0.85rem;
   color: var(--texto-suave);
